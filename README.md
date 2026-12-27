@@ -1,19 +1,20 @@
-# Daily Task Automation – Python
+# Daily Automatic Backup System – Python
 
 ## Project Overview
 
-A Python-based automation tool that creates daily ZIP backups of a selected folder, prevents duplicate backups, automatically removes old backups, and records all activities in a log file.
+A Python-based automation tool that creates daily ZIP backups of a selected folder, prevents duplicate backups, deletes old backups after 7 days, and records activities in a log file.
 
 ## Features
 
-- Automated daily folder backups.
+- Automatic daily folder backups.
 - ZIP file compression.
 - Duplicate backup prevention.
-- Automatic cleanup of backups older than 7 days.
-- Activity logging for successful backups and skipped backups.
+- Automatic deletion of backups older than 7 days.
+- Logging of successful backups.
+- Logging of skipped backups.
 - Logging of deleted backups and errors.
-- Error handling for missing source folders.
-- Daily scheduling using Windows Task Scheduler.
+- Source folder validation.
+- Automatic execution using Windows Task Scheduler.
 
 ## Technologies Used
 
@@ -33,15 +34,20 @@ daily-task-automation/
 │
 ├── backup.py
 ├── README.md
-├── automation.log
+├── .gitignore
+│
 ├── test_files/
-└── backups/
-    └── backup_YYYY-MM-DD.zip
+│   └── sample.txt
+│
+├── backups/          (created automatically)
+└── automation.log    (generated automatically)
 ```
 
 ## How to Run
 
-Open the project folder in the terminal and execute:
+Open the project folder in the terminal.
+
+Execute:
 
 ```bash
 python backup.py --source test_files --backup-dir backups
@@ -49,15 +55,15 @@ python backup.py --source test_files --backup-dir backups
 
 ## Automatic Scheduling
 
-Windows Task Scheduler is configured to execute the Python script automatically every day.
+Windows Task Scheduler runs the Python script automatically every day.
 
 **Task Name:** Daily Automatic Backup
 
-**Frequency:** Every day at 9:00 AM.
+**Frequency:** Daily at 9:00 AM.
 
 ## Automatic Cleanup
 
-The program automatically checks the backup directory and deletes ZIP backup files older than 7 days.
+The program checks the backup directory and deletes matching ZIP backup files older than 7 days based on their modification time.
 
 Original source files are not deleted by the cleanup function.
 
@@ -68,11 +74,11 @@ The program maintains an `automation.log` file recording:
 - Successful backup creation.
 - Skipped duplicate backups.
 - Deleted old backups.
-- Errors during backup operations.
+- Backup errors.
 
 ## Error Handling
 
-The program validates source folders, prevents duplicate daily backups, checks folder paths, and records errors.
+The application validates source folders, checks backup directory paths, prevents duplicate backups, and records errors.
 
 ## Future Improvements
 
@@ -84,39 +90,4 @@ The program validates source folders, prevents duplicate daily backups, checks f
 
 ## Author
 
-Python Automation Project
-
-## Project Overview
-A Python-based automation tool that creates daily ZIP backups of a selected folder.
-
-## Features
-- Automated folder backup
-- ZIP file compression
-- Daily scheduling using Windows Task Scheduler
-- Duplicate backup prevention
-- Error handling
-- Activity logging
-
-## Technologies Used
-- Python 3
-- argparse
-- pathlib
-- zipfile
-- logging
-- tempfile
-- Windows Task Scheduler
-
-## How to Run
-
-```bash
-python backup.py --source "test_files" --backup-dir "backups"
-```
-
-## Scheduling
-Windows Task Scheduler is used to execute the Python script automatically every day.
-
-## Error Handling
-The program validates source folders, prevents duplicate daily backups and logs errors.
-
-## Author
 Python Automation Project
