@@ -1,0 +1,4 @@
+backups/
+automation.log
+__pycache__/
+*.pyc
