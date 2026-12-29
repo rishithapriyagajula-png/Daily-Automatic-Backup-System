@@ -1,0 +1,6 @@
+2026-12-29 19:20:01,104 - INFO - Backup job started.
+2026-12-29 19:20:01,119 - INFO - Backup created and verified successfully: backups/backup_2026-12-29.zip
+2026-12-29 19:20:01,120 - INFO - Backup job finished.
+2026-12-29 19:21:14,203 - INFO - Backup job started.
+2026-12-29 19:21:14,204 - INFO - Today's backup already exists and is valid. Skipping.
+2026-12-29 19:21:14,204 - INFO - Backup job finished.
