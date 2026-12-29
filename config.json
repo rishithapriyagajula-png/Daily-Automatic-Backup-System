@@ -1,0 +1,5 @@
+{
+  "retention_days": 7,
+  "log_file": "automation.log",
+  "log_level": "INFO"
+}
